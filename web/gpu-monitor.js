@@ -140,9 +140,12 @@ app.registerExtension({
         toggle.textContent = "−";
         toggle.title = "Recolher painel";
         toggle.setAttribute("aria-expanded", "true");
+        toggle.setAttribute("aria-controls", "gpu-monitor-content");
+        const content = document.createElement("div");
+        content.id = "gpu-monitor-content";
         toggle.addEventListener("click", () => {
             collapsed = !collapsed;
-            list.hidden = collapsed;
+            content.hidden = collapsed;
             toggle.textContent = collapsed ? "+" : "−";
             toggle.title = collapsed ? "Expandir painel" : "Recolher painel";
             toggle.setAttribute("aria-expanded", String(!collapsed));
@@ -203,7 +206,8 @@ app.registerExtension({
             }
         });
         actions.append(unload, unloadStatus);
-        panel.append(header, list, status, actions, intervalControl);
+        content.append(list, status, actions, intervalControl);
+        panel.append(header, content);
         document.body.append(panel);
         for (const event of ["pointerdown", "pointerup", "wheel", "dblclick"]) {
             panel.addEventListener(event, (e) => e.stopPropagation());
